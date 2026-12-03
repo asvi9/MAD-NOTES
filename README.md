@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/University-Parul%20University-purple" alt="University">
   <img src="https://img.shields.io/badge/Program-B.Tech-blue" alt="Program">
-  <img src="https://img.shields.io/badge/Year-2025--2026-brightgreen" alt="Academic Year">
+  <img src="https://img.shields.io/badge/Year-2026--2027-brightgreen" alt="Academic Year">
   <img src="https://img.shields.io/badge/Credits-3-yellow" alt="Credits">
 </p>
 
