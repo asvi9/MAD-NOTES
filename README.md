@@ -178,6 +178,21 @@ Upon successful completion of this course, students will be able to:
 
 ---
 
+# 🏛 Institution
+
+<div align="center">
+
+## Parul University
+
+Vadodara, Gujarat, India
+
+**Empowering Innovation Through Education, Research, and Technology**
+
+</div>
+
+---
+
+
 ## 👨‍🏫 Faculty Information
 
 <table>
