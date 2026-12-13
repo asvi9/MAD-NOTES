@@ -1,0 +1,105 @@
+=============== activity_main.xml ==================
+
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+    
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Android LifeCycle"
+        android:textSize="20sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text= "Press Home or back button te test Lifecycle"
+        android:textSize="16sp"
+        android:layout_marginTop="20dp"/>
+
+</LinearLayout>
+
+
+
+=================== MainActivity.java ========================
+
+
+package com.example.practical_2;
+
+import android.os.Bundle;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    // Method to display Toast messages
+
+    void showToast(String message){
+        Toast.makeText(this,message, Toast.LENGTH_SHORT).show();
+    }
+
+    // Called when Activity is first created
+
+    @Override
+    protected void onCreate(Bundle saveInstanceState){
+        super.onCreate(saveInstanceState);
+        setContentView(R.layout.activity_main);
+        showToast("oncreate(),called");
+    }
+
+    // Called when Activity becomes visible
+
+    @Override
+    protected void onStart(){
+        super.onStart();
+        showToast("OnStart(),Called");
+    }
+
+    // Called when Activity comes into foreground
+
+    @Override
+    protected void onResume(){
+        super.onResume();
+        showToast("Onresume(),Called");
+    }
+
+    // Called when Activity loses focus
+
+    @Override
+    protected void onPause(){
+        super.onPause();
+        showToast("Onpause(),Called");
+    }
+    
+    // Called when Activity is no longer visible
+
+    @Override
+    protected void onStop(){
+        super.onStop();
+        showToast("OnStop(),Called");
+    }
+
+   // Called when stopped Activity starts again
+
+    @Override
+    protected void onRestart(){
+        super.onRestart();
+        showToast("Onrestart(),Called");
+    }
+
+    // Called when Activity is destroyed
+
+    @Override
+    protected void onDestroy(){
+        super.onDestroy();
+        showToast("Ondestroy(),Called");
+    }
+}
