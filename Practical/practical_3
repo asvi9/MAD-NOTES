@@ -130,7 +130,7 @@ public class SecondActivity extends AppCompatActivity {
 }
 
 
-============================================ Manifest.xml
+============================================ Manifest.xml =================
 
         <activity android:name=".SecondActivity"
             android:exported="false"/>
