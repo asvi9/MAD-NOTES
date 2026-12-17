@@ -1,0 +1,136 @@
+=============== activity_main.xml =================
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:padding="20dp"
+    tools:context=".MainActivity">
+
+    <EditText
+        android:id="@+id/edtMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter your Message"
+        android:textColor="@color/black"
+        android:inputType="text"/>
+
+
+    <Button
+        android:id="@+id/btnSend"
+        android:layout_marginTop="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="send"/>
+
+
+</LinearLayout>
+
+
+
+
+====================== MainActivity. java ================
+
+package com.example.practical_3;
+
+import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText edtMessage;
+    Button btnSend;
+
+    @Override
+    protected  void onCreate(Bundle saveInstanceState){
+        super.onCreate(saveInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtMessage = findViewById(R.id.edtMessage);
+        btnSend = findViewById(R.id.btnSend);
+
+        btnSend.setOnClickListener(v->{
+            String msg = edtMessage.getText().toString();
+
+            Intent i = new Intent(MainActivity.this, SecondActivity.class);
+            i.putExtra("Message",msg);
+            startActivity(i);
+        });
+    }
+}
+
+
+
+
+
+
+================= activity_second.xml ==================
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/txtMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:textColor="@color/black"
+        android:text="Received Message"/>
+
+</LinearLayout>
+
+
+
+
+
+================ SecondActivity.java ====================
+
+package com.example.practical_3;
+
+import android.annotation.SuppressLint;
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SecondActivity extends AppCompatActivity {
+    TextView txtMessage;
+
+    @Override
+    protected void onCreate(Bundle savedInstancestate){
+        super.onCreate(savedInstancestate);
+        setContentView(R.layout.activity_second);
+
+        txtMessage = findViewById(R.id.txtMessage);
+        String msg = getIntent().getStringExtra("Message");
+        txtMessage.setText(msg);
+    }
+}
+
+
+============================================ Manifest.xml
+
+        <activity android:name=".SecondActivity"
+            android:exported="false"/>
