@@ -1,0 +1,103 @@
+================== string.xml =================
+
+<resources>
+    <string name="app_name">pr_06</string>
+    <string-array name="fruit_array">
+        <item>Select Fruit</item>
+        <item>Apple</item>
+        <item>Banana</item>
+        <item>Oran</item>
+    </string-array>
+</resources>
+
+
+
+=================== activity_main ===============
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+
+    <Spinner
+        android:id="@+id/spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/fruit_array"/>
+
+    <ImageView
+        android:id="@+id/imgFruit"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="30dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Selected fruit"/>
+
+</LinearLayout>
+
+
+======================== MainActivity.java ==================
+
+
+package com.example.pr_06;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ImageView;
+import android.widget.Spinner;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    Spinner spinner; // Declares Spinner
+    ImageView imgFruit; // Declares ImageView
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState); // Calls parent method
+        setContentView(R.layout.activity_main); // Loads XML layout
+
+        spinner = findViewById(R.id.spinner); // Connects Spinner
+        imgFruit = findViewById(R.id.imgFruit); // Connects ImageView
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                switch (position) { // Checks selected item
+
+                    case 1:
+                        imgFruit.setImageResource(R.drawable.apple);
+                        break;
+
+                    case 2:
+                        imgFruit.setImageResource(R.drawable.banana);
+                        break;
+
+                    case 3:
+                        imgFruit.setImageResource(R.drawable.oran);
+                        break;
+
+                    default:
+                        imgFruit.setImageDrawable(null);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                imgFruit.setImageDrawable(null); // Clears image
+            }
+        });
+    }
+}
